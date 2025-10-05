@@ -104,6 +104,50 @@
             border-color: rgba(255, 100, 100, 0.8);
         }
 
+        .rules-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+        }
+
+        .rules-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .schedule-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+        }
+
+        .schedule-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
         /* Main Content */
         .main-content {
             flex: 1;
@@ -526,6 +570,325 @@
             color: #4ECDC4;
         }
 
+        /* Rules Modal */
+        .rules-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .rules-modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rules-modal-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            color: white;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .rules-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 30px 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .rules-header h2 {
+            margin: 0;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .rules-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .rules-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        .rules-body {
+            padding: 25px 30px;
+        }
+
+        .rules-subtitle {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #FFE082;
+        }
+
+        .rules-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .rule-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .rule-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(5px);
+        }
+
+        .rule-icon {
+            font-size: 2rem;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .rule-content {
+            flex: 1;
+        }
+
+        .rule-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: white;
+        }
+
+        .rule-desc {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            line-height: 1.4;
+        }
+
+        .rules-footer {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .rules-note {
+            text-align: center;
+            font-size: 1rem;
+            opacity: 0.9;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 20px;
+            border-radius: 10px;
+        }
+
+        /* Schedule Modal */
+        .schedule-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .schedule-modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .schedule-modal-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            max-width: 95%;
+            width: 1200px;
+            max-height: 90vh;
+            overflow: hidden;
+            color: white;
+            animation: modalSlideIn 0.3s ease-out;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .schedule-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 30px 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            flex-shrink: 0;
+        }
+
+        .schedule-header h2 {
+            margin: 0;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .schedule-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .schedule-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        .schedule-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0;
+        }
+
+        .schedule-table-container {
+            overflow-x: auto;
+            padding: 20px 30px;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .schedule-table th {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px 10px;
+            text-align: center;
+            font-weight: 600;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .schedule-table th:first-child {
+            text-align: left;
+            min-width: 100px;
+        }
+
+        .schedule-table td {
+            padding: 12px 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            vertical-align: top;
+            transition: all 0.3s ease;
+        }
+
+        .schedule-table tr:hover td {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .schedule-table td:first-child {
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.05);
+            text-align: center;
+            color: #FFE082;
+            border-right: 2px solid rgba(255, 255, 255, 0.1);
+            min-width: 100px;
+        }
+
+        .schedule-activity {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-height: 60px;
+        }
+
+        .activity-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            line-height: 1.2;
+        }
+
+        .activity-desc {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            font-style: italic;
+            line-height: 1.3;
+        }
+
+        .activity-duration {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            color: #FFE082;
+        }
+
+        .break-activity {
+            background: rgba(78, 205, 196, 0.15);
+            border-radius: 8px;
+            padding: 8px;
+            border-left: 4px solid #4ECDC4;
+        }
+
+        .break-activity .activity-title {
+            color: #4ECDC4;
+        }
+
+        .empty-slot {
+            opacity: 0.5;
+            font-style: italic;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
         /* Footer */
         .footer {
             text-align: center;
@@ -640,6 +1003,79 @@
             .timeline-desc {
                 font-size: 0.8rem;
             }
+
+            .rules-modal-content {
+                width: 95%;
+                max-height: 90vh;
+            }
+
+            .rules-header {
+                padding: 20px 20px 15px;
+            }
+
+            .rules-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .rules-body {
+                padding: 20px;
+            }
+
+            .rule-item {
+                padding: 15px;
+                gap: 12px;
+            }
+
+            .rule-icon {
+                font-size: 1.5rem;
+                min-width: 40px;
+            }
+
+            .rule-title {
+                font-size: 1rem;
+            }
+
+            .rule-desc {
+                font-size: 0.9rem;
+            }
+
+            .schedule-modal-content {
+                width: 98%;
+                max-height: 95vh;
+            }
+
+            .schedule-header {
+                padding: 15px 20px;
+            }
+
+            .schedule-header h2 {
+                font-size: 1.4rem;
+            }
+
+            .schedule-table-container {
+                padding: 15px 20px;
+            }
+
+            .schedule-table {
+                font-size: 0.8rem;
+            }
+
+            .schedule-table th,
+            .schedule-table td {
+                padding: 8px 6px;
+            }
+
+            .activity-title {
+                font-size: 0.85rem;
+            }
+
+            .activity-desc {
+                font-size: 0.75rem;
+            }
+
+            .activity-duration {
+                font-size: 0.7rem;
+            }
         }
 
         @media (max-width: 480px) {
@@ -694,6 +1130,12 @@
             </div>
             <button class="mute-toggle" id="muteToggle" title="Toggle Sound (M)">
                 🔊
+            </button>
+            <button class="rules-toggle" id="rulesToggle" title="Study Rules (R)">
+                📋
+            </button>
+            <button class="schedule-toggle" id="scheduleToggle" title="Weekly Schedule (W)">
+                📅
             </button>
         </div>
 
@@ -759,6 +1201,78 @@
         <div class="footer">
             <div class="next-activity" id="nextActivity">
                 <!-- Next activity will be displayed here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Rules Modal -->
+    <div class="rules-modal" id="rulesModal">
+        <div class="rules-modal-content">
+            <div class="rules-header">
+                <h2>📋 Rules</h2>
+                <button class="rules-close" id="rulesClose">&times;</button>
+            </div>
+            <div class="rules-body">
+                <div class="rules-subtitle">Final Five Rules (–1 Point Each)</div>
+                <div class="rules-list">
+                    <div class="rule-item">
+                        <div class="rule-icon">⚔️</div>
+                        <div class="rule-content">
+                            <div class="rule-title">Fighting/Insulting Sibling</div>
+                            <div class="rule-desc">Immediate –1 (no warning)</div>
+                        </div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-icon">🗣️</div>
+                        <div class="rule-content">
+                            <div class="rule-title">Arguing After Decision</div>
+                            <div class="rule-desc">If debate continues >30 seconds after "decision made" → –1</div>
+                        </div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-icon">⏰</div>
+                        <div class="rule-content">
+                            <div class="rule-title">Being Late</div>
+                            <div class="rule-desc">>5 minutes after expected time → –1</div>
+                        </div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-icon">📚</div>
+                        <div class="rule-content">
+                            <div class="rule-title">Not Being Prepared</div>
+                            <div class="rule-desc">After one reminder to get ready → –1</div>
+                        </div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-icon">✍️</div>
+                        <div class="rule-content">
+                            <div class="rule-title">Not Following Instructions</div>
+                            <div class="rule-desc">After one clear instruction, still not complying → –1</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="rules-footer">
+                    <div class="rules-note">
+                        <strong>Remember:</strong> These rules help maintain respect and good behavior at all times.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Weekly Schedule Modal -->
+    <div class="schedule-modal" id="scheduleModal">
+        <div class="schedule-modal-content">
+            <div class="schedule-header">
+                <h2>📅 Weekly Schedule</h2>
+                <button class="schedule-close" id="scheduleClose">&times;</button>
+            </div>
+            <div class="schedule-body">
+                <div class="schedule-table-container">
+                    <table class="schedule-table" id="scheduleTable">
+                        <!-- Table will be generated by JavaScript -->
+                    </table>
+                </div>
             </div>
         </div>
     </div>
@@ -897,7 +1411,14 @@
             dayTimelineVertical: document.getElementById('dayTimelineVertical'),
             progressText: document.getElementById('progressText'),
             horizontalToggle: document.getElementById('horizontalToggle'),
-            verticalToggle: document.getElementById('verticalToggle')
+            verticalToggle: document.getElementById('verticalToggle'),
+            rulesToggle: document.getElementById('rulesToggle'),
+            rulesModal: document.getElementById('rulesModal'),
+            rulesClose: document.getElementById('rulesClose'),
+            scheduleToggle: document.getElementById('scheduleToggle'),
+            scheduleModal: document.getElementById('scheduleModal'),
+            scheduleClose: document.getElementById('scheduleClose'),
+            scheduleTable: document.getElementById('scheduleTable')
         };
 
         // Audio context for chime
@@ -1587,6 +2108,86 @@
             savePreferences();
         }
 
+        // Show rules modal
+        function showRules() {
+            elements.rulesModal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Hide rules modal
+        function hideRules() {
+            elements.rulesModal.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        // Show schedule modal
+        function showSchedule() {
+            buildWeeklyScheduleTable();
+            elements.scheduleModal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Hide schedule modal
+        function hideSchedule() {
+            elements.scheduleModal.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        // Build weekly schedule table from SCHEDULE data
+        function buildWeeklyScheduleTable() {
+            const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+            
+            // Get all unique time slots across all days
+            const allTimeSlots = new Set();
+            days.forEach(day => {
+                if (SCHEDULE[day]) {
+                    SCHEDULE[day].forEach(slot => {
+                        allTimeSlots.add(slot.start);
+                    });
+                }
+            });
+            
+            // Sort time slots
+            const sortedTimeSlots = Array.from(allTimeSlots).sort();
+            
+            // Build table HTML
+            let tableHTML = '<thead><tr><th>Time</th>';
+            days.forEach(day => {
+                tableHTML += `<th>${day}</th>`;
+            });
+            tableHTML += '</tr></thead><tbody>';
+            
+            // Build rows for each time slot
+            sortedTimeSlots.forEach(timeSlot => {
+                tableHTML += `<tr><td>${formatTime12Hour(parseTimeToDate(timeSlot))}</td>`;
+                
+                days.forEach(day => {
+                    const daySchedule = SCHEDULE[day] || [];
+                    const activity = daySchedule.find(slot => slot.start === timeSlot);
+                    
+                    if (activity) {
+                        const duration = getDurationMinutes(parseTimeToDate(activity.start), parseTimeToDate(activity.end));
+                        const isBreak = activity.type === 'break';
+                        
+                        tableHTML += `<td>
+                            <div class="schedule-activity ${isBreak ? 'break-activity' : ''}">
+                                <div class="activity-title">${activity.title}</div>
+                                <div class="activity-desc">${activity.desc || ''}</div>
+                                <div class="activity-duration">${duration} min</div>
+                            </div>
+                        </td>`;
+                    } else {
+                        tableHTML += '<td><div class="empty-slot">—</div></td>';
+                    }
+                });
+                
+                tableHTML += '</tr>';
+            });
+            
+            tableHTML += '</tbody>';
+            elements.scheduleTable.innerHTML = tableHTML;
+        }
+
         // Keyboard shortcuts
         function handleKeyPress(event) {
             if (event.target.tagName === 'INPUT' || event.target.tagName === 'TEXTAREA') {
@@ -1618,6 +2219,19 @@
                     event.preventDefault();
                     toggleMute();
                     break;
+                case 'r':
+                    event.preventDefault();
+                    showRules();
+                    break;
+                case 'w':
+                    event.preventDefault();
+                    showSchedule();
+                    break;
+                case 'escape':
+                    event.preventDefault();
+                    hideRules();
+                    hideSchedule();
+                    break;
             }
         }
 
@@ -1630,6 +2244,20 @@
         elements.muteToggle.addEventListener('click', toggleMute);
         elements.horizontalToggle.addEventListener('click', () => toggleTimelineView('horizontal'));
         elements.verticalToggle.addEventListener('click', () => toggleTimelineView('vertical'));
+        elements.rulesToggle.addEventListener('click', showRules);
+        elements.rulesClose.addEventListener('click', hideRules);
+        elements.rulesModal.addEventListener('click', (e) => {
+            if (e.target === elements.rulesModal) {
+                hideRules();
+            }
+        });
+        elements.scheduleToggle.addEventListener('click', showSchedule);
+        elements.scheduleClose.addEventListener('click', hideSchedule);
+        elements.scheduleModal.addEventListener('click', (e) => {
+            if (e.target === elements.scheduleModal) {
+                hideSchedule();
+            }
+        });
         document.addEventListener('keydown', handleKeyPress);
 
         // Handle fullscreen change
